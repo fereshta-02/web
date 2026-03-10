@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IDEA Textile — Topdan işçi geyimləri və tekstil məhsulları</title>
+  <meta name="description" content="IDEA Textile — topdan işçi geyimləri, önlüklər, tibbi formalar, örtüklər və tekstil məhsulları. Loqo çapı, fərdi ölçü və sürətli sifariş." />
+  <meta name="theme-color" content="#171717" />
+  
+  <meta property="og:title" content="IDEA Textile — Topdan işçi geyimləri və tekstil məhsulları" />
+  <meta property="og:description" content="Topdan işçi geyimləri, tibbi formalar, önlüklər, örtüklər və promo tekstil məhsulları. WhatsApp ilə sürətli qiymət təklifi." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="IDEA Textile" />
+  <meta name="twitter:description" content="Topdan tekstil və işçi geyimləri üçün peşəkar istehsal həlləri." />
+  <link rel="preload" as="image" href="assets/home-bg.jpg" />
+  <link rel="preload" as="image" href="assets/logo.png" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="utilityBar">
+    <div class="container utilityBar__inner">
+      <div class="utilityBar__items">
+        <span>Topdan sifariş</span>
+        <span>Loqo çapı və tikmə</span>
+        <span>WhatsApp ilə sürətli cavab</span>
+      </div>
+      <a class="utilityBar__link" href="https://wa.me/994777198592?text=Salam! IDEA Textile üçün sifariş vermək istəyirəm." target="_blank" rel="noreferrer">+994 77 719 85 92</a>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#/" aria-label="IDEA Textile">
+        <span class="brand__monogram" aria-hidden="true">IT</span>
+        <div class="brand__text">
+          <div class="brand__name">IDEA</div>
+          <div class="brand__sub">TEXTILE</div>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="#/" class="nav__link" data-route="/">Əsas</a>
+        <a href="#/products" class="nav__link" data-route="/products">Məhsullar</a>
+        <a href="#/media" class="nav__link" data-route="/media">Media</a>
+        <a href="#/contact" class="nav__link" data-route="/contact"><span data-i18n="btn2">Əlaqə</span></a>
+      </nav>
+
+      <div class="topbar__right">
+        <button class="menuToggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+        <a class="btn btn--header" href="https://wa.me/994777198592?text=Salam! Mənə qiymət təklifi göndərin." target="_blank" rel="noreferrer">Sifariş et</a>
+        <button class="iconbtn" id="cartBtn" aria-label="Open cart">
+          <span class="icon">🛒</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+        <div class="lang">
+          <button class="lang__btn is-active" data-lang="AZ">AZ</button>
+          <button class="lang__btn" data-lang="EN">EN</button>
+          <button class="lang__btn" data-lang="RU">RU</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="breadcrumb" id="breadcrumb"></div>
+
+      <!-- ROUTE: Products grid -->
+      <section id="productsView" class="view">
+        <div class="pagehead">
+          <h1 class="h1">Məhsullar</h1>
+          <div class="controls">
+            <input id="search" class="input" placeholder="Məhsul axtar..." />
+            <select id="category" class="select">
+              <option value="all">Bütün kateqoriyalar</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="grid" class="grid"></div>
+      </section>
+
+      <!-- ROUTE: Product detail -->
+      <section id="detailView" class="view" hidden>
+  <div class="detail">
+    <div class="gallery">
+      <div class="gallery__main">
+        <img id="gMain" class="gallery__img" alt="" />
+      </div>
+      <div class="gallery__thumbs" id="gThumbs"></div>
+    </div>
+
+    <div class="dinfo">
+      <h1 class="h1" id="dTitle">Məhsul</h1>
+      <div class="dmeta">
+        <span class="pill" id="dCategory">Kateqoriya</span>
+        <span class="muted" id="dMoq">MOQ: —</span>
+      </div>
+
+      <p class="detailLead" id="detailLead">Topdan sifariş, loqo tətbiqi və fərdi ölçü seçimləri ilə hazırlanır.</p>
+      <div class="detailBadges" id="detailBadges">
+        <span class="detailBadge">Topdan istehsal</span>
+        <span class="detailBadge">Loqo çapı / tikmə</span>
+        <span class="detailBadge">Qiymət təklifi 1 mesajla</span>
+      </div>
+
+      <div class="pricebox pricebox--alibaba">
+        <div class="pricebox__row">
+          <div>
+            <div class="label">Vahid qiymət</div>
+            <div class="price" id="dUnitPrice">₼— / ədəd</div>
+            <div class="muted" id="dTotal">Cəmi: ₼—</div>
+          </div>
+          <div class="qty">
+            <button class="qty__btn" id="minusBtn" aria-label="Decrease">−</button>
+            <input class="qty__input" id="qtyInput" type="number" min="1" value="1" />
+            <button class="qty__btn" id="plusBtn" aria-label="Increase">+</button>
+          </div>
+        </div>
+
+        <div class="tierTable" id="tierTable"></div>
+
+        <div class="variants">
+          <div class="var" id="varColorWrap" hidden>
+            <div class="label">Rəng</div>
+            <div class="swatches" id="varColors"></div>
+          </div>
+          <div class="var" id="varSizeWrap" hidden>
+            <div class="label">Ölçü</div>
+            <div class="sizes" id="varSizes"></div>
+          </div>
+        </div>
+
+        <div class="pricebox__row pricebox__actions">
+          <button class="btn" id="addToCartBtn">Səbətə at</button>
+          <a class="btn btn--ghost" id="inquiryBtn" target="_blank" rel="noreferrer">WhatsApp ilə sorğu</a>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box__title">Xüsusiyyətlər</div>
+        <table class="specTable" id="specTable"></table>
+      </div>
+
+      <div class="box">
+        <div class="box__title">Sifariş şərtləri</div>
+        <ul class="termList" id="termList"></ul>
+      </div>
+
+      <div class="box">
+        <div class="box__title">Əlaqə</div>
+        <div class="contactRow">
+          <a class="chip" id="whatsAppLink" target="_blank" rel="noreferrer">WhatsApp</a>
+          <a class="chip" id="callLink">Zəng</a>
+          <a class="chip" id="instagramLink" target="_blank" rel="noreferrer">Instagram</a>
+        </div>
+      </div>
+
+      <div class="detailCards">
+        <div class="miniInfoCard">
+          <div class="miniInfoCard__title">Sifariş prosesi</div>
+          <ol class="miniInfoList">
+            <li>Məhsul və miqdar seçilir</li>
+            <li>Loqo, rəng və ölçü detalları göndərilir</li>
+            <li>Qiymət təklifi və istehsal müddəti təsdiqlənir</li>
+          </ol>
+        </div>
+        <div class="miniInfoCard miniInfoCard--dark">
+          <div class="miniInfoCard__title">Niyə IDEA Textile</div>
+          <ul class="miniInfoList">
+            <li>Topdan sifariş üçün uyğunlaşdırılmış istehsal</li>
+            <li>İş sahəsinə görə parça və model seçimi</li>
+            <li>WhatsApp ilə sürətli cavab və qiymət təklifi</li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="detailSection">
+        <div class="sectionHead">
+          <div>
+            <div class="eyebrow">Oxşar məhsullar</div>
+            <h2 class="sectionTitle sectionTitle--sm">Bu məhsula yaxın digər modellər</h2>
+          </div>
+          <a class="linkArrow" href="#/products">Hamısına bax →</a>
+        </div>
+        <div id="relatedProducts" class="grid productGrid"></div>
+      </section>
+
+      <section class="detailSection detailSection--cta">
+        <div class="ctaBanner">
+          <div>
+            <div class="ctaBanner__title">Bu model üçün qiymət təklifi al</div>
+            <div class="ctaBanner__text">Miqdar, loqo, rəng və ölçü məlumatını göndər, daha dəqiq təklif hazırlansın.</div>
+          </div>
+          <div class="quick">
+            <a class="btn" id="detailQuoteBtn" target="_blank" rel="noreferrer">WhatsApp ilə soruş</a>
+            <a class="btn btn--ghost" href="#/contact">Əlaqə məlumatları</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+      <!-- ROUTE: Contact -->
+      <section id="contactView" class="view" hidden>
+        <h1 class="h1"><span data-i18n="btn2">Əlaqə</span></h1>
+        <p class="p muted">Topdan sifariş, ölçü, rəng, loqo və qiymət sorğusu üçün bizimlə birbaşa əlaqə saxlayın.</p>
+
+        <div class="contactLayout">
+          <div class="contactCard">
+            <div class="contactCard__row">
+              <div class="label">WhatsApp</div>
+              <a id="contactWA" href="#" target="_blank" rel="noreferrer">+994 77 719 85 92</a>
+            </div>
+            <div class="contactCard__row">
+              <div class="label">Telefon</div>
+              <a id="contactPhone" href="#">+994 77 719 85 92</a>
+            </div>
+            <div class="contactCard__row">
+              <div class="label">Instagram</div>
+              <a id="contactIG" href="#" target="_blank" rel="noreferrer">@idea_textile.az</a>
+            </div>
+            <div class="contactCard__row">
+              <div class="label">Xidmət</div>
+              <span>Topdan sifariş • Loqo çapı • Fərdi ölçü</span>
+            </div>
+          </div>
+
+          <div class="contactCard formCard">
+            <div class="box__title">Sürətli sifariş addımları</div>
+            <div class="miniSteps">
+              <div><strong>1.</strong> Məhsulu seçin və miqdarı qeyd edin.</div>
+              <div><strong>2.</strong> Rəng, ölçü və loqo istəyinizi göndərin.</div>
+              <div><strong>3.</strong> WhatsApp ilə qiymət təklifi alın.</div>
+            </div>
+            <div class="quick">
+              <a class="btn" href="https://wa.me/994777198592?text=Salam! Mənə topdan sifariş üçün qiymət və nümunə lazımdır." target="_blank" rel="noreferrer">WhatsApp ilə yaz</a>
+              <a class="btn btn--ghost" href="#/products">Məhsullara bax</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROUTE: Media -->
+      <section id="mediaView" class="view" hidden>
+        <h1 class="h1">Media</h1>
+        <p class="p muted">Məhsul nümunələri, istehsal prosesi və hazır işlərimizi bu bölmədə paylaşa bilərsiniz.</p>
+        <div class="mediaGrid mediaGrid--content">
+          <div class="mediaBox mediaBox--filled">
+            <strong>Hazır işlər</strong>
+            <span>Bitmiş sifarişlər və müştəriyə təhvil verilən modellər.</span>
+          </div>
+          <div class="mediaBox mediaBox--filled">
+            <strong>İstehsal prosesi</strong>
+            <span>Kəsim, tikmə, loqo tətbiqi və paketləmə mərhələləri.</span>
+          </div>
+          <div class="mediaBox mediaBox--filled">
+            <strong>Instagram / Reels</strong>
+            <span>Qısa videolar, məhsul təqdimatları və yeni kolleksiyalar.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROUTE: Home -->
+<section id="homeView" class="view" hidden>
+  <div class="homeHero">
+    <div class="homeHero__panel">
+      <div class="homeHero__eyebrow">Topdan istehsal • Azərbaycan</div>
+      <div class="homeHero__brand">IDEA Textile</div>
+      <h1 class="homeHero__headline">İşçi geyimləri, örtüklər və tekstil məhsulları üçün peşəkar istehsal</h1>
+      <div class="homeHero__line">12 AZN-dən başlayan qiymətlər • 100+ sifarişlər üçün xüsusi təklif • Loqo tikmə / çap</div>
+      <div class="homeHero__pitch">
+        <span>Uniforma, jilet, önlük, tibbi forma, çadır və örtük həllərini topdan sifarişlə hazırlayırıq.</span>
+        <span>Ölçü, rəng, material və brendinq sifarişə uyğun seçilir.</span>
+        <span>Sürətli istehsal, sabit keyfiyyət və WhatsApp üzərindən rahat sifariş prosesi.</span>
+      </div>
+      <div class="heroBadges">
+        <span class="heroBadge">Topdan sifariş üçün</span>
+        <span class="heroBadge">Loqo əlavə olunur</span>
+        <span class="heroBadge">Topdan qiymət</span>
+      </div>
+      <div class="heroStats">
+        <div class="heroStat"><strong>20+</strong><span>məhsul növü</span></div>
+        <div class="heroStat"><strong>100+</strong><span>ədəd üçün xüsusi təklif</span></div>
+        <div class="heroStat"><strong>3 addım</strong><span>sürətli sifariş prosesi</span></div>
+      </div>
+      <div class="homeHero__actions">
+        <a class="btn" href="#/products">Kolleksiyalara bax</a>
+        <a class="btn btn--ghost" href="https://wa.me/994777198592?text=Salam! IDEA Textile üçün topdan sifariş vermək istəyirəm." target="_blank" rel="noreferrer">WhatsApp ilə sifariş et</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <section id="homeExtra" class="homeExtra view" hidden>
+        <section class="trustStrip">
+          <div class="trustItem"><strong>Topdan sifariş</strong><span>30+ və 100+ sifarişlər üçün sərfəli təkliflər</span></div>
+          <div class="trustItem"><strong>Yerli istehsal</strong><span>Ölçü və dizayn sifarişə uyğun hazırlanır</span></div>
+          <div class="trustItem"><strong>Sürətli təhvil</strong><span>Layihəyə uyğun planlama və vaxtında çatdırılma</span></div>
+          <div class="trustItem"><strong>WhatsApp dəstəyi</strong><span>Qiymət və nümunə üçün birbaşa yazışma</span></div>
+        </section>
+
+        <section class="homeSection">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">Seçilmiş kateqoriyalar</div>
+              <h2 class="sectionTitle">Müştərinin ən tez tapdığı kolleksiyalar</h2>
+            </div>
+            <a class="linkArrow" href="#/products">Hamısına bax →</a>
+          </div>
+          <div id="featuredGroups" class="grid groupGrid"></div>
+        </section>
+
+        <section class="homeSection homeSection--split">
+          <div class="splitCard">
+            <div class="eyebrow">Niyə IDEA Textile</div>
+            <h2 class="sectionTitle">Saytı daha güclü göstərən etibar blokları</h2>
+            <ul class="benefitList">
+              <li><strong>Brendinq seçimi:</strong> loqo tikmə və termo çap</li>
+              <li><strong>Fərdi istehsal:</strong> rəng, ölçü və material seçimi</li>
+              <li><strong>Topdan yönümlü:</strong> MOQ, qiymət pillələri və sorğu prosesi</li>
+              <li><strong>Satışa hazır görünüş:</strong> sadə, premium və rahat naviqasiya</li>
+            </ul>
+          </div>
+          <div class="splitCard splitCard--accent">
+            <div class="eyebrow">Sifariş prosesi</div>
+            <div class="steps">
+              <div class="step"><span>01</span><div><strong>Məhsulu seç</strong><p>Kateqoriyadan uyğun məhsulu və modeli aç.</p></div></div>
+              <div class="step"><span>02</span><div><strong>Detalları göndər</strong><p>Rəng, ölçü, loqo və miqdarı WhatsApp ilə paylaş.</p></div></div>
+              <div class="step"><span>03</span><div><strong>Təklif al</strong><p>Miqdara görə qiymət və istehsal müddəti təqdim olunur.</p></div></div>
+              <div class="step"><span>04</span><div><strong>Sifarişi təsdiqlə</strong><p>Nümunə və istehsal təsdiqindən sonra hazırlıq başlayır.</p></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="homeSection">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">Seçilmiş məhsullar</div>
+              <h2 class="sectionTitle">Ən çox soruşulan modellər</h2>
+            </div>
+            <a class="linkArrow" href="#/products">Məhsullara keç →</a>
+          </div>
+          <div id="featuredProducts" class="grid productGrid"></div>
+        </section>
+
+        <section class="homeSection homeSection--split">
+          <div class="splitCard splitCard--soft">
+            <div class="eyebrow">Müştəri etibarı</div>
+            <h2 class="sectionTitle">Saytda çatışmayan etibar hissəsini gücləndirdik</h2>
+            <div class="assuranceList">
+              <div class="assuranceItem"><strong>Qiymət təklifi</strong><span>Miqdara görə pilləli hesablanma və dəqiq təklif.</span></div>
+              <div class="assuranceItem"><strong>Loqo tətbiqi</strong><span>Termo çap, tikmə və korporativ brend görünüş.</span></div>
+              <div class="assuranceItem"><strong>Uyğun material</strong><span>İş sahəsinə uyğun parça, rəng və model seçimi.</span></div>
+            </div>
+          </div>
+          <div class="splitCard splitCard--faq">
+            <div class="eyebrow">Tez-tez verilən suallar</div>
+            <div class="faqList">
+              <details class="faqItem" open>
+                <summary>Minimum sifariş neçə ədəddir?</summary>
+                <p>Məhsula görə dəyişir. Çox model üçün 30+ və ya 100+ sifarişlərə topdan təklif hazırlanır.</p>
+              </details>
+              <details class="faqItem">
+                <summary>Loqo əlavə etmək mümkündür?</summary>
+                <p>Bəli. Loqo tikmə, çap və yerləşdirmə forması məhsul növünə görə seçilir.</p>
+              </details>
+              <details class="faqItem">
+                <summary>Qiyməti necə öyrənə bilərəm?</summary>
+                <p>Məhsul, miqdar və loqo istəyinizi WhatsApp ilə göndərin, sizə uyğun qiymət təklifi hazırlansın.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+
+        <section class="homeSection homeSection--split">
+          <div class="splitCard splitCard--about">
+            <div class="eyebrow">Haqqımızda</div>
+            <h2 class="sectionTitle">Topdan tekstil sifarişləri üçün daha aydın brend təqdimatı</h2>
+            <p class="sectionText">IDEA Textile işçi geyimləri, promo tekstil, tibbi forma və müxtəlif örtük həllərini sifarişə uyğun hazırlayan yerli istehsal yönümlü brend təqdimatı ilə qurulub. Saytın məqsədi müştərinin məhsulu tez tapması, şərtləri başa düşməsi və birbaşa sorğu göndərməsidir.</p>
+            <div class="infoPills">
+              <span>Yerli istehsal</span>
+              <span>Topdan model seçimi</span>
+              <span>Loqo tətbiqi</span>
+              <span>Korparativ sifarişlər</span>
+            </div>
+          </div>
+          <div class="splitCard splitCard--industries">
+            <div class="eyebrow">Xidmət göstərdiyimiz sahələr</div>
+            <div class="industryGrid">
+              <div class="industryItem"><strong>Tikinti</strong><span>Uniforma, reflektorlu geyimlər</span></div>
+              <div class="industryItem"><strong>Restoran / Kafe</strong><span>Önlük, masa və stul örtükləri</span></div>
+              <div class="industryItem"><strong>Tibb</strong><span>Tibbi forma və tekstil həlləri</span></div>
+              <div class="industryItem"><strong>Tədbir / Açıq sahə</strong><span>Çadır, tent və promo məhsullar</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="homeSection">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">Etibar siqnalları</div>
+              <h2 class="sectionTitle">Müştərinin qərar verməsini asanlaşdıran əsas üstünlüklər</h2>
+            </div>
+          </div>
+          <div class="proofGrid">
+            <div class="proofCard"><strong>MOQ və qiymət aydındır</strong><span>Məhsul detail səhifəsində minimum sifariş, pilləli qiymət və sorğu düymələri bir yerdə verilir.</span></div>
+            <div class="proofCard"><strong>Mobil üçün rahatdır</strong><span>Telefonla baxan müştəri məhsulu rahat görür, düymələr daha əlçatandır və WhatsApp-a tez keçir.</span></div>
+            <div class="proofCard"><strong>Vahid brend dili</strong><span>Başlıq, kartlar, detail səhifə və footer eyni premium sistemlə işləyir.</span></div>
+          </div>
+        </section>
+        <section class="homeSection">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">Əlaqə və sifariş</div>
+              <h2 class="sectionTitle">Bir mesajla qiymət və nümunə soruş</h2>
+            </div>
+          </div>
+          <div class="ctaBanner">
+            <div>
+              <div class="ctaBanner__title">IDEA Textile ilə topdan sifarişə başla</div>
+              <div class="ctaBanner__text">+994 77 719 85 92 nömrəsinə yaz, uyğun model, ölçü və qiymət təklifini al.</div>
+            </div>
+            <div class="quick">
+              <a class="btn" href="https://wa.me/994777198592?text=Salam! Mənə topdan sifariş üçün qiymət təklifi lazımdır." target="_blank" rel="noreferrer">WhatsApp ilə yaz</a>
+              <a class="btn btn--ghost" href="#/contact">Əlaqə məlumatları</a>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+  <footer class="siteFooter">
+    <div class="container">
+      <div class="siteFooter__topline">
+        <div class="siteFooter__badge">IDEA Textile</div>
+        <div class="siteFooter__mini">Topdan işçi geyimləri • Promo tekstil • Loqo tətbiqi</div>
+      </div>
+      <div class="siteFooter__inner">
+        <div class="siteFooter__col siteFooter__col--brand">
+          <div class="siteFooter__brand">IDEA Textile</div>
+          <p class="siteFooter__text">Topdan işçi geyimləri, tibbi formalar, önlüklər, örtüklər və fərdi tekstil həlləri üçün daha etibarlı və premium görünüşlü satış saytı.</p>
+          <div class="siteFooter__chips">
+            <span>Topdan sifariş</span>
+            <span>Loqo tikmə</span>
+            <span>Sürətli cavab</span>
+          </div>
+        </div>
+        <div>
+          <div class="siteFooter__title">Naviqasiya</div>
+          <div class="siteFooter__links">
+            <a href="#/">Əsas səhifə</a>
+            <a href="#/products">Məhsullar</a>
+            <a href="#/media">Media</a>
+            <a href="#/contact">Əlaqə</a>
+          </div>
+        </div>
+        <div>
+          <div class="siteFooter__title">Əlaqə</div>
+          <div class="siteFooter__links">
+            <a href="https://wa.me/994777198592" target="_blank" rel="noreferrer">WhatsApp ilə yaz</a>
+            <a href="tel:+994777198592">+994 77 719 85 92</a>
+            <a href="https://instagram.com/idea_textile.az" target="_blank" rel="noreferrer">@idea_textile.az</a>
+          </div>
+        </div>
+        <div>
+          <div class="siteFooter__title">Xidmətlər</div>
+          <div class="siteFooter__links">
+            <span>Topdan istehsal</span>
+            <span>Ölçü və rəng seçimi</span>
+            <span>Qiymət təklifi və nümunə</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container siteFooter__bottom">© 2026 IDEA Textile • İşçi geyimləri və promo tekstil istehsalı</div>
+  </footer>
+
+
+  <!-- Cart drawer -->
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer__header">
+      <div>
+        <div class="drawer__title">Sorğu siyahısı</div>
+        <div class="drawer__sub muted" id="cartSub">0 məhsul</div>
+      </div>
+      <button class="iconbtn" id="closeCartBtn" type="button" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="drawer__body" id="cartItems"></div>
+
+    <div class="drawer__footer">
+      <div class="total">
+        <div class="muted">Cəmi</div>
+        <div class="total__price" id="cartTotal">₼0.00</div>
+      </div>
+      <div class="drawer__actions">
+        <button class="btn btn--ghost" id="clearCartBtn">Təmizlə</button>
+        <button class="btn" id="checkoutBtn">WhatsApp ilə göndər</button>
+      </div>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop" hidden></div>
+
+
+  <div class="mobileStickyBar">
+    <a class="mobileStickyBar__link mobileStickyBar__link--ghost" href="#/products">Məhsullar</a>
+    <a class="mobileStickyBar__link" href="https://wa.me/994777198592?text=Salam! IDEA Textile üçün qiymət təklifi almaq istəyirəm." target="_blank" rel="noreferrer">WhatsApp ilə yaz</a>
+  </div>
+
+  <a class="floating-wa" id="floatingWaBtn" href="https://wa.me/994777198592?text=Salam! IDEA Textile məhsulları haqqında məlumat almaq istəyirəm." target="_blank" rel="noreferrer" aria-label="WhatsApp ilə yazın">
+    <span class="floating-wa__icon">✆</span>
+    <span class="floating-wa__text">WhatsApp ilə yazın</span>
+  </a>
+
+
+  <aside class="mobileMenu" id="mobileMenu" aria-hidden="true">
+    <div class="mobileMenu__header">
+      <div class="brand brand--mobile" aria-label="IDEA Textile">
+        <span class="brand__monogram" aria-hidden="true">IT</span>
+        <div class="brand__text">
+          <div class="brand__name">IDEA</div>
+          <div class="brand__sub">TEXTILE</div>
+        </div>
+      </div>
+      <button class="iconbtn" id="closeMenuBtn" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="mobileMenu__nav">
+      <a href="#/">Əsas səhifə</a>
+      <a href="#/products">Məhsullar</a>
+      <a href="#/media">Media</a>
+      <a href="#/contact">Əlaqə</a>
+    </nav>
+    <div class="mobileMenu__meta">
+      <div class="mobileMenu__label">Birbaşa əlaqə</div>
+      <a href="tel:+994777198592">+994 77 719 85 92</a>
+      <a href="https://wa.me/994777198592?text=Salam! IDEA Textile üçün qiymət təklifi almaq istəyirəm." target="_blank" rel="noreferrer">WhatsApp ilə yaz</a>
+    </div>
+  </aside>
+  <div class="mobileMenuBackdrop" id="mobileMenuBackdrop" hidden></div>
+
+  <button class="toTopBtn" id="toTopBtn" aria-label="Yuxarı qalx">↑</button>
+  <div class="stickyQuoteBar" id="stickyQuoteBar" hidden>
+    <div class="stickyQuoteBar__meta">
+      <strong id="stickyQuoteTitle">Məhsul</strong>
+      <span id="stickyQuotePrice">Topdan qiymət</span>
+    </div>
+    <div class="stickyQuoteBar__actions">
+      <a class="btn btn--ghost" id="stickyDetailBtn" href="#/products">Detala bax</a>
+      <a class="btn" id="stickyQuoteBtn" target="_blank" rel="noreferrer">WhatsApp ilə soruş</a>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <button class="lightbox__backdrop" id="lightboxBackdrop" aria-label="Bağla"></button>
+    <div class="lightbox__panel" role="dialog" aria-modal="true" aria-label="Məhsul şəkli">
+      <button class="lightbox__close" id="lightboxClose" aria-label="Bağla">×</button>
+      <img id="lightboxImg" class="lightbox__img" alt="" />
+    </div>
+  </div>
+
+
+  <script type="application/ld+json" id="dynamicSchema"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
